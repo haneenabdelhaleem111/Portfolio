@@ -53,26 +53,29 @@ export const About = () => {
                   {" "}
                   Haneen Abdelhaleem
                 </span>
-                , a Web Developer with a passion for creating modern and
-                meaningful digital experiences. I graduated from the Faculty of
-                Engineering, Communication and Computer Engineering with
-                Excellent honors, and I’ve always been fascinated by how design
-                and technology come together to build products people enjoy
-                using.
+                , a Software Engineer passionate about building modern,
+                meaningful, and efficient digital solutions. I graduated from
+                the Faculty of Engineering, Communication and Computer
+                Engineering, with Excellent Honors. I enjoy combining
+                technology, problem-solving, and creativity to develop solutions
+                that make a real impact.
               </p>
               <p>
-                I specialize in frontend development, turning ideas and designs
-                into responsive, user-friendly websites. I work with HTML, CSS,
-                JavaScript, React.js, Tailwind CSS, Bootstrap, and WordPress,
-                and I focus on writing clean, organized code while creating
-                smooth, intuitive user experiences.
+                My experience spans Frontend Development, Web Development, and
+                Python Automation. I build responsive, user-friendly web
+                applications using HTML, CSS, JavaScript, React.js, Tailwind
+                CSS, Bootstrap, and WordPress. I also develop automation systems
+                using Python, integrating APIs, validating and synchronizing
+                data, and streamlining repetitive workflows through reliable,
+                efficient solutions.
               </p>
               <p>
-                I’m a fast learner with strong problem-solving and communication
-                skills, and I enjoy taking on challenges that help me grow as a
-                developer. I’m always exploring new technologies and best
-                practices to create better, more efficient, and impactful web
-                solutions.{" "}
+                I'm passionate about continuous learning, exploring new
+                technologies, and improving the way things work through software
+                and automation. With strong problem-solving, communication, and
+                adaptability skills, I enjoy turning ideas into practical
+                solutions and taking on challenges that help me grow as an
+                engineer.{" "}
               </p>
             </div>
 

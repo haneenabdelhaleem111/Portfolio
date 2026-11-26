@@ -8,17 +8,17 @@ export const CertificationCard = ({ cert }) => {
     <>
       <div className="glass rounded-3xl p-6 border border-[#ad5d4e]/20 hover:border-[#ad5d4e]/40 transition-all hover:-translate-y-1">
         {/* Image with Hover Overlay */}
-        <div className="relative group mb-4 rounded-xl overflow-hidden">
+        <div className="relative group mb-4 rounded-xl overflow-hidden bg-white/5 h-56 flex items-center justify-center p-2">
           <img
             src={cert.image}
             alt={cert.name}
-            className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
 
           {/* Overlay */}
           <button
             onClick={() => setOpen(true)}
-            className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+            className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
           >
             <div className="w-12 h-12 rounded-full bg-[#ad5d4e] flex items-center justify-center hover:scale-110 transition-transform">
               <Eye className="w-6 h-6 text-white" />

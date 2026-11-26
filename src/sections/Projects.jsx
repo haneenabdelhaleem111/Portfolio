@@ -19,7 +19,7 @@ const projects = [
   {
     id: 2,
     title: "Elemshaty Pharmacy Website",
-    image: "/projects/Elemshaty.webp",
+    image: "/projects/emshaty.webp",
     description:
       "Freelance project for Elemshaty Pharmacy, a WordPress-based pharmacy website with product management and offers system.",
     technologies: ["WordPress", "WooCommerce", "Elementor"],
@@ -30,13 +30,14 @@ const projects = [
     linkedin:
       "https://www.linkedin.com/posts/haneen-abdulhaleem20306_freelance-wordpress-webdesign-activity-7384232759071899648-fnfV?utm_source=share&utm_medium=member_desktop&rcm=ACoAADdGDJ0B_4rcji6cVQtUoRDP0RBxG-GRtM0",
   },
+
   {
     id: 3,
     title: "Zan Website",
     image: "/projects/ZAN.png",
     description:
-      "Zan, a responsive website for a original perfumes and cosmetics brand, built with WordPress and WooCommerce for product management and SEO optimization.",
-    technologies: ["WordPress", "Woocommerce", "SEO"],
+      "Zan, a responsive website for an original perfumes and cosmetics brand, built with WordPress and WooCommerce for product management and SEO optimization.",
+    technologies: ["WordPress", "WooCommerce", "SEO"],
     category: "WordPress",
     github: "https://github.com/haneenabdelhaleem111/Zan-Website-Documentation",
     live: "https://zan2026.com",
@@ -61,12 +62,13 @@ const projects = [
     title: "URL Shortening API Challenge",
     image: "/projects/URL-shortenner.webp",
     description:
-      "A Frotend Mentor challenge that allows users to shorten long URLs using a RESTful API.",
+      "A Frontend Mentor challenge that allows users to shorten long URLs using a RESTful API.",
     technologies: ["React.js", "Tailwind CSS", "APIs"],
     category: "Test Cases",
     github: "https://github.com/haneenabdelhaleem111/URL-Shortening",
     live: "https://shrortly.netlify.app/",
   },
+
   {
     id: 6,
     title: "El-Whatts Landing Page",
@@ -78,29 +80,68 @@ const projects = [
     github: "https://github.com/haneenabdelhaleem111/El-Whatts",
     live: "https://haneenabdelhaleem111.github.io/El-Whatts/",
   },
+
   {
     id: 7,
     title: "The React Quiz",
     image: "/projects/React-Quiz.png",
     description:
-      "Interactive quiz app built with React,implementing a timer, dynamic progress bar, updating score after each point and showing the final score at the end.",
+      "Interactive quiz app built with React, implementing a timer, dynamic progress bar, updating score after each point and showing the final score at the end.",
     technologies: ["React.js", "Tailwind CSS", "APIs"],
     category: "Test Cases",
     github: "https://github.com/haneenabdelhaleem111/The-React-Quiz/tree/main",
     linkedin:
       "https://www.linkedin.com/posts/haneen-abdulhaleem20306_react-frontenddevelopment-javascript-ugcPost-7448477055585042433-PtpH?utm_source=share&utm_medium=member_desktop&rcm=ACoAADdGDJ0B_4rcji6cVQtUoRDP0RBxG-GRtM0",
   },
+
+  {
+    id: 8,
+    title: "API Data Synchronization & Validation System",
+    image: "/projects/data-sync.webp",
+    description:
+      "A Python-based automation system that fetches data from external APIs, validates and processes records using Pydantic, and synchronizes them with a SQLite database. Includes automatic retries, error handling, logging, CSV exports, and automated testing.",
+    technologies: [
+      "Python",
+      "REST APIs",
+      "Requests",
+      "Pydantic",
+      "SQLite",
+      "Pytest",
+      "Tenacity",
+      "JSON",
+      "CSV",
+    ],
+    category: "Python Automation",
+    github: "https://github.com/haneenabdelhaleem111/api-data-sync",
+    linkedin: "https://lnkd.in/p/eqQnAHis",
+  },
 ];
 
-const filters = ["All", "React", "WordPress", "Test Cases"];
+const filters = [
+  "All",
+  "Python Automation",
+  "React",
+  "WordPress",
+  "Test Cases",
+];
 
 export const Projects = () => {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [showMore, setShowMore] = useState(false);
 
+  // Sort projects from newest to oldest
+  const sortedProjects = [...projects].sort((a, b) => b.id - a.id);
+
+  // Filter projects based on selected category
   const filteredProjects =
     activeFilter === "All"
-      ? projects
-      : projects.filter((project) => project.category === activeFilter);
+      ? sortedProjects
+      : sortedProjects.filter((project) => project.category === activeFilter);
+
+  // Display only 4 projects initially
+  const displayedProjects = showMore
+    ? filteredProjects
+    : filteredProjects.slice(0, 3);
 
   return (
     <section id="projects" className="py-32 relative overflow-hidden">
@@ -110,15 +151,17 @@ export const Projects = () => {
           <span className="text-[#ad5d4e] text-sm font-medium tracking-wider uppercase">
             My Work
           </span>
+
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 text-[#AD5D4E]">
             Featured{" "}
             <span className="font-serif italic font-normal text-white">
               Projects
             </span>
           </h2>
+
           <p className="text-[#92969a]">
-            A selection of projects I've worked on across frontend development
-            and WordPress.
+            A selection of projects I've worked on across software engineering,
+            automation using Python, frontend development, and WordPress.
           </p>
         </div>
 
@@ -127,7 +170,10 @@ export const Projects = () => {
           {filters.map((filter) => (
             <button
               key={filter}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => {
+                setActiveFilter(filter);
+                setShowMore(false);
+              }}
               className={`px-6 py-2 rounded-full border transition-all text-sm font-medium
                 ${
                   activeFilter === filter
@@ -143,10 +189,22 @@ export const Projects = () => {
 
         {/* Projects Grid */}
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-8xl mx-auto">
-          {filteredProjects.map((project) => (
+          {displayedProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}
         </div>
+
+        {/* Show More / Show Less Button */}
+        {filteredProjects.length > 3 && (
+          <div className="flex justify-center mt-12">
+            <button
+              onClick={() => setShowMore(!showMore)}
+              className="px-8 py-3 rounded-full bg-[#ad5d4e] text-white font-medium hover:opacity-90 transition-all"
+            >
+              {showMore ? "Show Less" : "Show More"}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

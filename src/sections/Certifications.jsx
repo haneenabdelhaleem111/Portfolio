@@ -3,6 +3,14 @@ import { CertificationCard } from "../components/CertificationCard";
 
 const certifications = [
   {
+    name: "Auomate Literally Everything with Python",
+    organization: "Udemy",
+    date: "November 2026",
+    info: "Completed a practical, project-based Python Automation course, gaining hands-on experience in browser automation, web scraping, desktop automation, and automating repetitive tasks using Python, Selenium, and PyAutoGUI.",
+    category: "Course",
+    image: "/certificates/udemy-python.webp",
+  },
+  {
     name: "Internship Fullstack Development",
     organization: "Azm Squad",
     date: "October 2025",
@@ -101,7 +109,7 @@ export const Certifications = () => {
 
   const displayedCertifications = showMore
     ? filteredCertifications
-    : filteredCertifications.slice(0, 3);
+    : filteredCertifications.slice(0, 4);
 
   return (
     <section
@@ -149,7 +157,7 @@ export const Certifications = () => {
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {displayedCertifications.map((cert, i) => (
           <CertificationCard key={i} cert={cert} />
         ))}
