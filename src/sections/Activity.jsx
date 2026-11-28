@@ -132,7 +132,7 @@ export const Activity = () => {
                   <div className="space-y-3 mb-4">
                     {activity.benefits.map((benefit, index) => (
                       <div key={index} className="flex items-start gap-3">
-                        <Award className="w-5 h-5 text-[#ad5d4e] mt-1" />
+                        <Award className="w-5 h-5 min-w-5 min-h-5 shrink-0 text-[#ad5d4e] mt-1" />
                         <p className="text-[#92969a]">{benefit}</p>
                       </div>
                     ))}
