@@ -60,7 +60,10 @@ const experiences = [
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-32 relative overflow-hidden">
+    <section
+      id="experience"
+      className="py-32 relative overflow-hidden  px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28"
+    >
       {/* Background circle */}
       <div className="absolute top-3/2 left-1/2 w-96 h-96 bg-[#ad5d4e]/5 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"></div>
 
