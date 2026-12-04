@@ -118,7 +118,7 @@ const projects = [
   {
     id: 9,
     title: "Web Portal Automation Bot",
-    image: "/projects/web-portal.webp",
+    image: "/projects/web-portal-bot.webp",
     category: "Python Automation",
     description:
       "A Python-based automation tool that interacts with a web portal, extracts customer records, validates data, and stores new records in SQLite while preventing duplicates.",
