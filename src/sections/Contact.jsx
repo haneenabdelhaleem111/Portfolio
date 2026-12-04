@@ -152,6 +152,10 @@ export const Contact = () => {
                     icon: Linkedin,
                     href: "https://www.linkedin.com/in/haneen-abdulhaleem20306/",
                   },
+                  {
+                    icon: Instagram,
+                    href: "https://www.instagram.com/haneen_abdelhaleem01/",
+                  },
                   // { icon: Instagram, href: "#" },
                 ].map((social, index) => (
                   <a
