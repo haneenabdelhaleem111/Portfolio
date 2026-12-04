@@ -27,6 +27,12 @@ const contactInfo = [
     value: "Connect on linkedin",
     href: "https://www.linkedin.com/in/haneen-abdulhaleem20306/",
   },
+  {
+    icon: Instagram,
+    label: "Instagram",
+    value: "Follow on Instagram",
+    href: "https://www.instagram.com/haneen_abdelhaleem01/",
+  },
 ];
 export const Contact = () => {
   const [formData, setFormData] = useState({
