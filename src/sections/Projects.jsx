@@ -115,6 +115,23 @@ const projects = [
     github: "https://github.com/haneenabdelhaleem111/api-data-sync",
     linkedin: "https://lnkd.in/p/eqQnAHis",
   },
+  {
+    id: 9,
+    title: "Web Portal Automation Bot",
+    image: "/projects/web-portal.webp",
+    category: "Python Automation",
+    description:
+      "A Python-based automation tool that interacts with a web portal, extracts customer records, validates data, and stores new records in SQLite while preventing duplicates.",
+    technologies: [
+      "Python",
+      "Playwright",
+      "Pydantic",
+      "SQLite",
+      "Tenacity",
+      "Pytest",
+    ],
+    github: "https://github.com/haneenabdelhaleem111/web-portal-automation",
+  },
 ];
 
 const filters = [
